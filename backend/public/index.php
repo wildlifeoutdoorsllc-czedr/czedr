@@ -5,6 +5,8 @@ $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $staticPublic = [
     '/status' => __DIR__ . '/status.html',
     '/status.html' => __DIR__ . '/status.html',
+    '/periodic-table' => __DIR__ . '/periodic-table.html',
+    '/periodic-table.html' => __DIR__ . '/periodic-table.html',
     '/reset-password' => __DIR__ . '/reset-password.html',
     '/reset-password.html' => __DIR__ . '/reset-password.html',
 ];
