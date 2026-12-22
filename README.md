@@ -23,6 +23,12 @@ Simulator on PC can use `http://127.0.0.1:8080`; see `CzedrConfig.h`.
 
 See `docs/TESTFLIGHT_SETUP.md` and GitHub Actions workflow **iOS TestFlight**.
 
+## AI continuity docs
+
+- Primary starter: `AI-GIBBERTALK.md`
+- Reusable template: `docs/AI-FAMILY-CONTINUITY-TEMPLATE.md`
+- Project status index: `docs/PROJECT-UPDATES.md`
+
 ## Test accounts
 
 `alice@test.czedr` / `bob@test.czedr` — password `TestPass1234!` (reset: `php scripts/reset-test-passwords.php`).
