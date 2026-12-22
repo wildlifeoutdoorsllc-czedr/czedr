@@ -25,7 +25,8 @@ See `docs/TESTFLIGHT_SETUP.md` and GitHub Actions workflow **iOS TestFlight**.
 
 ## AI continuity docs
 
-- Primary starter: `AI-GIBBERTALK.md`
+- Primary starter: `AI-INTRODUCTION.md`
+- Legacy redirect: `AI-GIBBERTALK.md`
 - Reusable template: `docs/AI-FAMILY-CONTINUITY-TEMPLATE.md`
 - Project status index: `docs/PROJECT-UPDATES.md`
 
