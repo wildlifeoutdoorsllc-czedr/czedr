@@ -148,22 +148,23 @@
     <p class="hook">Cheddar, Stack it!</p>
 
     <div class="actions">
-      <a class="btn primary" id="testflight-btn" href="#app">Get the app (TestFlight)</a>
+      <a class="btn primary" id="apple-store-btn" href="#app">Download on the App Store</a>
+      <a class="btn" id="google-play-btn" href="#app">Get it on Google Play</a>
       <a class="btn" href="https://api.czedr.com/status">API status</a>
     </div>
 
     <section class="panel" id="app">
-      <h2>Get the app on iPhone</h2>
-      <p id="app-intro">Install <strong>Czedr</strong> through Apple TestFlight.</p>
+      <h2>Get the app</h2>
+      <p id="app-intro">Install <strong>Czedr</strong> from the Apple App Store or Google Play.</p>
       <div class="app-steps">
         <ol id="app-steps">
-          <li>Install Apple’s <strong>TestFlight</strong> app from the App Store (free) if you don’t have it yet.</li>
-          <li>Open TestFlight on your iPhone and tap <strong>Czedr</strong>, or use your invite link.</li>
+          <li>Open the <strong>App Store</strong> on iPhone or <strong>Google Play</strong> on Android.</li>
+          <li>Search for <strong>Czedr</strong> and install the app.</li>
           <li>Sign in with your Czedr account — the app uses <strong>api.czedr.com</strong>.</li>
         </ol>
         <p style="margin-top:1rem">
-          Need an invite?
-          <a id="support-link" href="mailto:support@czedr.com?subject=TestFlight%20invite">Email support@czedr.com</a>
+          Need install help?
+          <a id="support-link" href="mailto:support@czedr.com?subject=App%20install%20help">Email support@czedr.com</a>
         </p>
       </div>
     </section>
@@ -185,17 +186,24 @@
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })
       .then(function (cfg) {
-        var url = (cfg.testflight_public_url || '').trim();
-        var btn = document.getElementById('testflight-btn');
-        if (url && btn) {
-          btn.href = url;
-          btn.setAttribute('target', '_blank');
-          btn.setAttribute('rel', 'noopener');
+        var appleUrl = (cfg.apple_store_url || cfg.testflight_public_url || '').trim();
+        var appleBtn = document.getElementById('apple-store-btn');
+        if (appleUrl && appleBtn) {
+          appleBtn.href = appleUrl;
+          appleBtn.setAttribute('target', '_blank');
+          appleBtn.setAttribute('rel', 'noopener');
+        }
+        var googleUrl = (cfg.google_play_url || '').trim();
+        var googleBtn = document.getElementById('google-play-btn');
+        if (googleUrl && googleBtn) {
+          googleBtn.href = googleUrl;
+          googleBtn.setAttribute('target', '_blank');
+          googleBtn.setAttribute('rel', 'noopener');
         }
         if (cfg.support_email) {
           var support = document.getElementById('support-link');
           if (support) {
-            support.href = 'mailto:' + cfg.support_email + '?subject=TestFlight%20invite';
+            support.href = 'mailto:' + cfg.support_email + '?subject=App%20install%20help';
             support.textContent = 'Email ' + cfg.support_email;
           }
         }
